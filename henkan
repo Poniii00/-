@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<title>西暦/和暦変換</title>
+</head>
+<body>
+	<h1>西暦和暦変換</h1>
+	<h2>西暦→和暦</h2>
+	<input type="text" maxlength="4" id="seireki">年</input>
+	<button onclick="Schenge()">変換する</button>
+	<div id="Skekka"></div>
+	<h2>和暦→西暦</h2>
+	<select id="nengo">
+		<option value="1">昭和</option>
+		<option value="2">平成</option>
+		<option value="3">令和</option>
+	</select>
+	<input type="text" id="wareki" maxlength="2">年</input>
+	<button onclick="Wchenge()">変換する</button>
+	<div id="Wkekka"></div>
+	<a href="henkan2.html">年齢に変換する</a>
+</body>
+<script>
+	function Schenge(){
+		let num = document.getElementById("seireki").value;
+		let kekka = "エラー!";
+		let gengo = "エラー!";
+		
+		if(Number.isInteger(Number(num))){
+			num = parseInt(num);
+		}else {
+			alert("数字で入力してください");
+			return;
+		}
+		
+		if(2018 < num){
+			kekka = num - 2018;
+			gengo = "令和　";
+		}else if(1988 < num){
+			kekka = num - 1988;
+			gengo = "平成　";
+		}else if(1925 < num){
+			kekka = num - 1925;
+			gengo = "昭和　";
+		}else if(1925 >= num){
+			alert("対応していない時代が含まれています");
+		}else{
+			alert("入力が誤っています");
+		}
+		
+		if(kekka === 1){
+			kekka = "元";
+		}
+		
+		document.getElementById("Skekka").innerHTML = gengo + kekka + "　年です" ;
+	}
+	
+	function Wchenge(){
+		let num = document.getElementById("wareki").value;
+		
+		if(Number.isInteger(Number(num))){
+			num = parseInt(num);
+		}else {
+			alert("数字で入力してください");
+			return
+		}
+		
+		let kekka = 0;
+		let gengo = document.getElementById("nengo").value;
+		
+		if(gengo === "1"){
+			
+			if (num > 65 || num < 1){
+				alert("【エラー！】存在しない元号と年数の組み合わせです");
+				return;
+			}
+			num = 1925 + num;
+		}else if(gengo === "2"){
+			
+			if (num > 32 || num < 1){
+				alert("【エラー！】存在しない元号と年数の組み合わせです");
+				return;
+			}
+			num = 1988 + num;
+		}else if(gengo === "3"){
+			if (num > 8 || num < 1){
+				alert("【エラー！】存在しない元号と年数の組み合わせです");
+				return;
+			}
+			num = 2018 + num;
+		}else {
+			alert("未入力かなんらかのエラーです");
+			return;
+		}
+		
+		document.getElementById("Wkekka").innerHTML = "西暦  " + num + "  年です" ;
+	}
+</script>
